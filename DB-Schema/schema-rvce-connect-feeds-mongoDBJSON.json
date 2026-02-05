@@ -1,0 +1,65 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "_id",
+      "__v",
+      "createdAt",
+      "date",
+      "description",
+      "image",
+      "link",
+      "location",
+      "postedBy",
+      "title",
+      "updatedAt"
+    ],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "__v": {
+        "bsonType": "int"
+      },
+      "createdAt": {
+        "bsonType": "date"
+      },
+      "date": {
+        "bsonType": "date"
+      },
+      "description": {
+        "bsonType": "string"
+      },
+      "image": {
+        "bsonType": "object",
+        "properties": {
+          "contentType": {
+            "bsonType": "string"
+          },
+          "data": {
+            "bsonType": "binData"
+          }
+        },
+        "required": [
+          "contentType",
+          "data"
+        ]
+      },
+      "link": {
+        "bsonType": "string"
+      },
+      "location": {
+        "bsonType": "string"
+      },
+      "postedBy": {
+        "bsonType": "objectId"
+      },
+      "title": {
+        "bsonType": "string"
+      },
+      "updatedAt": {
+        "bsonType": "date"
+      }
+    }
+  }
+}

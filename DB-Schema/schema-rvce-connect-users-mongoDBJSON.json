@@ -1,0 +1,75 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "_id",
+      "__v",
+      "bio",
+      "connectedPeers",
+      "createdAt",
+      "department",
+      "email",
+      "interests",
+      "location",
+      "name",
+      "password",
+      "role",
+      "rvceId",
+      "showPersonalDetails",
+      "updatedAt"
+    ],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "__v": {
+        "bsonType": "int"
+      },
+      "bio": {
+        "bsonType": "string"
+      },
+      "connectedPeers": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "objectId"
+        }
+      },
+      "createdAt": {
+        "bsonType": "date"
+      },
+      "department": {
+        "bsonType": "string"
+      },
+      "email": {
+        "bsonType": "string"
+      },
+      "interests": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "string"
+        }
+      },
+      "location": {
+        "bsonType": "string"
+      },
+      "name": {
+        "bsonType": "string"
+      },
+      "password": {
+        "bsonType": "string"
+      },
+      "role": {
+        "bsonType": "string"
+      },
+      "rvceId": {
+        "bsonType": "string"
+      },
+      "showPersonalDetails": {
+        "bsonType": "bool"
+      },
+      "updatedAt": {
+        "bsonType": "date"
+      }
+    }
+  }
+}

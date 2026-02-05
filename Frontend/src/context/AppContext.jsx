@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect } from 'react';
 import io from 'socket.io-client';
 
-const ENDPOINT = "http://127.0.0.1:5000"; // Or localhost:5000
+const ENDPOINT = `http://${window.location.hostname}:5000`; // Dynamic endpoint based on current access URL
 var socket;
 
 const AppContext = createContext();

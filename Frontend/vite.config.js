@@ -12,5 +12,6 @@ export default defineConfig({
         secure: false,
       },
     },
+    host: true, // Expose to network
   },
 })

@@ -1,0 +1,63 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "_id",
+      "__v",
+      "createdAt",
+      "lastUpdated",
+      "messages",
+      "participants",
+      "updatedAt"
+    ],
+    "properties": {
+      "_id": {
+        "bsonType": "objectId"
+      },
+      "__v": {
+        "bsonType": "int"
+      },
+      "createdAt": {
+        "bsonType": "date"
+      },
+      "lastUpdated": {
+        "bsonType": "date"
+      },
+      "messages": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "properties": {
+            "_id": {
+              "bsonType": "objectId"
+            },
+            "content": {
+              "bsonType": "string"
+            },
+            "sender": {
+              "bsonType": "objectId"
+            },
+            "timestamp": {
+              "bsonType": "date"
+            }
+          },
+          "required": [
+            "_id",
+            "content",
+            "sender",
+            "timestamp"
+          ]
+        }
+      },
+      "participants": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "objectId"
+        }
+      },
+      "updatedAt": {
+        "bsonType": "date"
+      }
+    }
+  }
+}
