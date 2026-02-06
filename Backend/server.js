@@ -72,10 +72,7 @@ io.on("connection", (socket) => {
     socket.in(chat.otherUser._id).emit("message received", newMessageRecieved);
   });
 
-  socket.off("setup", () => {
-    console.log("USER DISCONNECTED");
-    socket.leave(userData._id);
-  });
+
 });
 
 // Handle unhandled promise rejections
