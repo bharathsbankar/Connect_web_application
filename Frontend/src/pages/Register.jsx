@@ -19,6 +19,22 @@ const Register = () => {
         showPersonalDetails: false
     });
     const [rvceIdError, setRvceIdError] = useState('');
+    const [emailError, setEmailError] = useState('');
+
+    const validateEmail = (email) => {
+        return email.endsWith('@rvce.edu.in');
+    };
+
+    const handleEmailChange = (e) => {
+        const value = e.target.value.toLowerCase();
+        setFormData({ ...formData, email: value });
+
+        if (value && !validateEmail(value)) {
+            setEmailError('Email must end with @rvce.edu.in');
+        } else {
+            setEmailError('');
+        }
+    };
 
     const validateRvceId = (id) => {
         // Format: RVCE**@@@*** where * is number, @ is alphabet
@@ -43,6 +59,11 @@ const Register = () => {
         e.preventDefault();
         if (!validateRvceId(formData.rvceId)) {
             setRvceIdError('Invalid RVCE ID format');
+            return;
+        }
+
+        if (!validateEmail(formData.email)) {
+            setEmailError('Email must end with @rvce.edu.in');
             return;
         }
 
@@ -122,7 +143,7 @@ const Register = () => {
                                     value={formData.rvceId}
                                     onChange={handleRvceIdChange}
                                     className={`input-field !pl-12 ${rvceIdError ? 'border-red-500' : ''}`}
-                                    placeholder="RVCE23CSE042"
+                                    placeholder="Enter valid rvceID"
                                     required
                                 />
                             </div>
@@ -145,12 +166,15 @@ const Register = () => {
                                     type="email"
                                     name="email"
                                     value={formData.email}
-                                    onChange={handleChange}
-                                    className="input-field !pl-12"
+                                    onChange={handleEmailChange}
+                                    className={`input-field !pl-12 ${emailError ? 'border-red-500' : ''}`}
                                     placeholder="your.email@rvce.edu.in"
                                     required
                                 />
                             </div>
+                            {emailError && (
+                                <p className="mt-1 text-sm text-red-600">{emailError}</p>
+                            )}
                         </div>
 
                         {/* Password */}
